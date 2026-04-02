@@ -2,21 +2,21 @@ package chess.controller
 
 import chess.model.*
 import chess.parser.{ChessParser, PieceMoveHint}
+import chess.observer.Observer
 
-class ChessController:
+class ChessController extends Controller:
   // var is the ONLY sanctioned exception per architecture spec — state container
-  private var observers: List[GameState => Unit] = Nil  // [CLOSURE]
+  private var observers: List[Observer] = Nil
   private var gameState: GameState =
     GameState(Board.initial, MoveValidator.gameStatus(Board.initial), Nil)
 
-  private val parser = new ChessParser() // [CLOSURE] - captured in processMove
+  private val parser = new ChessParser()
 
-  // Observer registration // [CLOSURE]
-  def addObserver(f: GameState => Unit): Unit =
-    observers = f :: observers
+  def addObserver(o: Observer): Unit =
+    observers = o :: observers
 
   private def notifyObservers(state: GameState): Unit =
-    observers.foreach(_(state)) // [CLOSURE]
+    observers.foreach(_.update(state))
 
   def currentState: GameState = gameState
 

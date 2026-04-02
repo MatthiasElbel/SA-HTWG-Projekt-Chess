@@ -1,14 +1,15 @@
 package chess.view
 
-import chess.controller.ChessController
+import chess.controller.Controller
 import chess.model.*
+import chess.observer.Observer
 import scala.io.StdIn
 
-class TuiView(controller: ChessController):
-  // Register as observer — closure captures this.render // [CLOSURE]
-  controller.addObserver(render)
+class TuiView(controller: Controller) extends Observer:
+  controller.addObserver(this)
 
-  // [CLOSURE] - render captures nothing from outer scope, but is a first-class function value
+  def update(state: GameState): Unit = render(state)
+
   private def render(state: GameState): Unit =
     println("\n" + boardString(state.board))
     println(statusLine(state))
