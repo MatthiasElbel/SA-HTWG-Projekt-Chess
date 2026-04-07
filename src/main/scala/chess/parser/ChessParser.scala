@@ -44,7 +44,12 @@ class ChessParser extends RegexParsers:
   def pieceMoveShorthand: Parser[PieceMoveHint] =
     pieceRole ~ square ^^ { case role ~ to => PieceMoveHint(role, to) }
 
+  // Full piece move with explicit source: Nb1c3 → Move(b1, c3)
+  def fullPieceMove: Parser[Move] =
+    pieceRole ~ square ~ square ^^ { case _ ~ from ~ to => Move(from, to) }
+
   def move: Parser[Either[PieceMoveHint, Move]] =
+    fullPieceMove ^^ Right.apply |
     coordinateMove ^^ Right.apply |
     pieceMoveShorthand ^^ Left.apply
 
