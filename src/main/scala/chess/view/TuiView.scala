@@ -54,8 +54,8 @@ class TuiView(controller: Controller) extends Observer:
             case ""      => ()
             case cmd     =>
               controller.processMove(cmd) match
-                case Left(err) => println(s"  ✗ $err")
-                case Right(_)  => ()
+                case MoveFailure(err) => println(s"  ✗ ${err.message}")
+                case MoveSuccess(_)   => ()
     if controller.currentState.isOver then
       println("Game over. Press Enter to exit.")
       StdIn.readLine()

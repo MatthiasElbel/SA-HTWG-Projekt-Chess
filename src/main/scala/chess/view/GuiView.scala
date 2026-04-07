@@ -3,6 +3,7 @@ package chess.view
 import chess.controller.Controller
 import chess.model.*
 import chess.observer.Observer
+import chess.parser.{BoardNotationParser, BoardParserFactory, NotationFormat, ParserType}
 import scala.swing.*
 import scala.swing.event.*
 import java.awt.{Color as AwtColor, Font, Graphics2D, RenderingHints, BasicStroke, GradientPaint}
@@ -15,6 +16,10 @@ class GuiView(controller: Controller) extends Observer:
   private var hoveredSquare: Option[Square]    = None
   private var currentState: GameState          = controller.currentState
 
+  // Parser instances for FEN input / PENG display
+  private val fenParser:  BoardNotationParser = BoardParserFactory.create(NotationFormat.FEN)(ParserType.Combinator)
+  private val pengParser: BoardNotationParser = BoardParserFactory.create(NotationFormat.PENG)(ParserType.Combinator)
+
   controller.addObserver(this)
 
   def update(state: GameState): Unit =
@@ -25,6 +30,7 @@ class GuiView(controller: Controller) extends Observer:
     SwingUtilities.invokeLater(() => {
       boardPanel.repaint()
       updateStatus(state)
+      updatePengDisplay(state.board)
     })
 
   // ── Dimensions ──────────────────────────────────────────────────────────
@@ -90,9 +96,9 @@ class GuiView(controller: Controller) extends Observer:
 
   private def submitMove(input: String): Unit =
     controller.processMove(input) match
-      case Right(_)  => moveInput.text = ""
-      case Left(err) =>
-        Dialog.showMessage(boardPanel, err, "Invalid move", Dialog.Message.Warning)
+      case MoveSuccess(_)   => moveInput.text = ""
+      case MoveFailure(err) =>
+        Dialog.showMessage(boardPanel, err.message, "Invalid move", Dialog.Message.Warning)
 
   // ── Board panel ──────────────────────────────────────────────────────────
   private val boardPanel: Panel = new Panel:
@@ -234,6 +240,51 @@ class GuiView(controller: Controller) extends Observer:
       val fileStr = ('a' + i).toChar.toString
       g.drawString(fileStr, COORD_W + i * SQ + (SQ - fm.stringWidth(fileStr)) / 2, BOARD + COORD_W - 4)
 
+  // ── FEN input (top-right) ────────────────────────────────────────────────
+  private val fenInput = new TextField(30):
+    font       = new Font("Monospaced", Font.PLAIN, 12)
+    background = new AwtColor(60, 60, 68)
+    foreground = clrText
+    border     = BorderFactory.createCompoundBorder(
+      BorderFactory.createLineBorder(new AwtColor(80, 80, 90)),
+      BorderFactory.createEmptyBorder(3, 6, 3, 6)
+    )
+
+  private val fenLabel = new Label("FEN:"):
+    foreground = clrText
+    font       = new Font("SansSerif", Font.PLAIN, 12)
+
+  private val fenButton = styledButton("Load FEN"):
+    fenParser.parse(fenInput.text.trim) match
+      case Right(board) =>
+        controller.loadBoard(board)
+        fenInput.text = ""
+      case Left(err) =>
+        Dialog.showMessage(boardPanel, s"Invalid FEN:\n$err", "FEN Error", Dialog.Message.Error)
+
+  private val fenRow = new FlowPanel(FlowPanel.Alignment.Right)(fenLabel, fenInput, fenButton):
+    background = clrPanel
+    border     = BorderFactory.createEmptyBorder(4, 8, 4, 8)
+
+  // ── PENG display (pretty-printed, below board) ───────────────────────────
+  private val pengDisplay = new TextArea(3, 60):
+    font       = new Font("Monospaced", Font.PLAIN, 11)
+    background = new AwtColor(28, 28, 32)
+    foreground = new AwtColor(160, 220, 160)
+    border     = BorderFactory.createCompoundBorder(
+      BorderFactory.createLineBorder(new AwtColor(60, 60, 70)),
+      BorderFactory.createEmptyBorder(4, 8, 4, 8)
+    )
+    editable   = false
+    lineWrap   = true
+    wordWrap   = true
+
+  private def updatePengDisplay(board: Board): Unit =
+    // pretty-print: split on ' | ' so each section on its own line
+    val raw     = pengParser.serialize(board)
+    val pretty  = raw.replace(" | ", "\n")
+    pengDisplay.text = pretty
+
   // ── Frame assembly ───────────────────────────────────────────────────────
   private val inputRow = new FlowPanel(FlowPanel.Alignment.Center)(
     new Label("Move:") { foreground = clrText; font = new Font("SansSerif", Font.PLAIN, 13) },
@@ -244,10 +295,35 @@ class GuiView(controller: Controller) extends Observer:
     background = clrPanel
     border     = BorderFactory.createEmptyBorder(8, 10, 8, 10)
 
+  private val pengRow = new BorderPanel:
+    background = new AwtColor(28, 28, 32)
+    border     = BorderFactory.createCompoundBorder(
+      BorderFactory.createMatteBorder(1, 0, 0, 0, new AwtColor(60, 60, 70)),
+      BorderFactory.createEmptyBorder(4, 8, 4, 8)
+    )
+    layout(new Label("PENG:") {
+      foreground = new AwtColor(120, 180, 120)
+      font       = new Font("SansSerif", Font.BOLD, 11)
+    }) = BorderPanel.Position.West
+    layout(new ScrollPane(pengDisplay):
+      background = new AwtColor(28, 28, 32)
+      border     = BorderFactory.createEmptyBorder()
+    ) = BorderPanel.Position.Center
+
+  private val southPanel = new BoxPanel(Orientation.Vertical):
+    background = clrPanel
+    contents += inputRow
+    contents += pengRow
+
   private val statusBar = new BorderPanel:
     background = clrBg
-    border     = BorderFactory.createEmptyBorder(10, 10, 6, 10)
+    border     = BorderFactory.createEmptyBorder(6, 10, 4, 10)
     layout(statusLabel) = BorderPanel.Position.Center
+
+  private val northPanel = new BorderPanel:
+    background = clrPanel
+    layout(statusBar) = BorderPanel.Position.Center
+    layout(fenRow)    = BorderPanel.Position.East
 
   val frame: Frame = new MainFrame:
     title     = "Chess"
@@ -256,12 +332,13 @@ class GuiView(controller: Controller) extends Observer:
 
     contents = new BorderPanel:
       background = clrBg
-      layout(statusBar)  = BorderPanel.Position.North
+      layout(northPanel) = BorderPanel.Position.North
       layout(boardPanel) = BorderPanel.Position.Center
-      layout(inputRow)   = BorderPanel.Position.South
+      layout(southPanel) = BorderPanel.Position.South
 
     centerOnScreen()
 
   updateStatus(currentState)
+  updatePengDisplay(currentState.board)
 
   def show(): Unit = frame.visible = true

@@ -2,11 +2,11 @@ package chess.model
 
 object MoveValidator:
 
-  // [MONAD] - Either for move validation result
-  def applyMove(board: Board, move: Move): Either[String, Board] =
+  // [MONAD] - MoveResult for move validation, replaces Either[String, Board]
+  def applyMove(board: Board, move: Move): MoveResult[Board] =
     legalMoves(board).find(_ == move) match
-      case Some(_) => Right(executeMove(board, move))
-      case None    => Left(s"Illegal move: $move")
+      case Some(_) => MoveSuccess(executeMove(board, move))
+      case None    => MoveFailure(IllegalMove(move))
 
   def legalMoves(board: Board): List[Move] =
     pseudoLegalMoves(board).filterNot(move => isInCheckAfterMove(board, move))

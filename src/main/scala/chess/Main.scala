@@ -1,7 +1,6 @@
 package chess
 
 import chess.controller.ChessController
-import chess.model.MoveValidator
 import chess.view.{TuiView, GuiView}
 
 @main def main(args: String*): Unit =
