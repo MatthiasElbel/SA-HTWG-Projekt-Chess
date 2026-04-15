@@ -6,3 +6,18 @@ project/target/
 project/.bloop/
 *.class
 *.jar
+
+# Node
+web/node_modules/
+web/dist/
+web/.vite/
+
+# Python
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+.env
+
+# SQLite databases (auto-generated on service start)
+**/*.db
+
