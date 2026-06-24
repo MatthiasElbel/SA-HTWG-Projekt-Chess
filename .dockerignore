@@ -1,0 +1,14 @@
+target/
+.git/
+.github/
+*.md
+performance/
+docs/
+k8s/
+web/
+bot-service/
+puzzle-service/
+openings-service/
+backlog.json
+test-plan.json
+.claude/

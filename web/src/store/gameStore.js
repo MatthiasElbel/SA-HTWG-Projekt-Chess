@@ -55,6 +55,15 @@ export const useGameStore = defineStore('game', () => {
   /** Latest error message for the UI */
   const error      = ref(null)
 
+  /** Auto-save after every move */
+  const autoSave   = ref(false)
+
+  /** 'idle' | 'saving' | 'saved' | 'error' */
+  const saveStatus = ref('idle')
+
+  /** ID of the DB record for the current game session (null = not yet saved) */
+  const sessionRecordId = ref(null)
+
   // ── Derived state ───────────────────────────────────────────────────────
 
   /** Square → piece map from current FEN */
@@ -157,6 +166,7 @@ export const useGameStore = defineStore('game', () => {
       gameState.value = result
       updateLastMove(notation)
       clearSelection()
+      if (autoSave.value) autoSaveGame()
       return true
     } catch (e) {
       setError(e.message)
@@ -216,16 +226,29 @@ export const useGameStore = defineStore('game', () => {
     loading.value = true
     clearError()
     try {
-      gameState.value = await apiService.resetGame()
+      gameState.value   = await apiService.resetGame()
       cmdHistory.clear()
       syncCmdState()
-      lastMove.value  = null
+      lastMove.value    = null
+      sessionRecordId.value = null
       clearSelection()
     } catch (e) {
       setError(e.message)
     } finally {
       loading.value = false
     }
+  }
+
+  /**
+   * Load a saved game record: restore the board position AND the move history
+   * so that livePgn and the Zugfolge panel both reflect the loaded game.
+   */
+  async function loadGameRecord(fen, moves) {
+    const result = await loadFen(fen)
+    if (result.ok && moves?.length) {
+      gameState.value = { ...gameState.value, history: moves }
+    }
+    return result
   }
 
   /**
@@ -303,15 +326,59 @@ export const useGameStore = defineStore('game', () => {
     return fen
   }
 
+  /**
+   * Manual save: always creates a new record (explicit snapshot).
+   */
+  async function saveGame() {
+    if (!gameState.value) return null
+    saveStatus.value = 'saving'
+    try {
+      const record = await apiService.saveGame(
+        gameState.value.fen,
+        gameState.value.history ?? [],
+        gameState.value.status ?? 'InProgress',
+        livePgn.value
+      )
+      saveStatus.value = 'saved'
+      setTimeout(() => { if (saveStatus.value === 'saved') saveStatus.value = 'idle' }, 2500)
+      return record
+    } catch {
+      saveStatus.value = 'error'
+      setTimeout(() => { saveStatus.value = 'idle' }, 2500)
+      return null
+    }
+  }
+
+  /**
+   * Auto-save: creates one record per session, then updates it on each move.
+   * This keeps the DB clean — 1 record per game session, not 1 per move.
+   */
+  async function autoSaveGame() {
+    if (!gameState.value) return
+    const fen    = gameState.value.fen
+    const moves  = gameState.value.history ?? []
+    const status = gameState.value.status ?? 'InProgress'
+    const pgn = livePgn.value
+    try {
+      if (sessionRecordId.value) {
+        await apiService.updateGame(sessionRecordId.value, fen, moves, status, pgn)
+      } else {
+        const record = await apiService.saveGame(fen, moves, status, pgn)
+        sessionRecordId.value = record.id
+      }
+    } catch { /* silent — auto-save failure should not interrupt gameplay */ }
+  }
+
   return {
     // State
     gameState, selected, lastMove, flipped, loading, error,
+    autoSave, saveStatus, sessionRecordId,
     // Derived
     board, moveHistory, currentSide, status, isGameOver,
     captured, livePgn, checkedKingSquare, legalMoveHints, canUndo, canRedo,
     // Actions
     fetchState, makeMove, undoMove, redoMove,
-    resetGame, loadFen, importPgn, fetchPgn, fetchFen,
-    clearSelection, clearError
+    resetGame, loadFen, loadGameRecord, importPgn, fetchPgn, fetchFen,
+    saveGame, clearSelection, clearError
   }
 })

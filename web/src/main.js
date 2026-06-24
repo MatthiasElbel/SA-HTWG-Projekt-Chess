@@ -9,6 +9,7 @@ import 'primeicons/primeicons.css'
 
 import App    from './App.vue'
 import router from './router/index.js'
+import { initKeycloak } from './services/keycloak.js'
 
 // ── Chess Theme: Aura Dark + amber/gold primary ───────────────────────────
 const ChessTheme = definePreset(Aura, {
@@ -66,4 +67,9 @@ app.use(PrimeVue, {
 app.use(ToastService)
 app.directive('tooltip', Tooltip)
 
+try {
+  await initKeycloak()
+} catch (e) {
+  console.warn('[keycloak] unavailable, starting without auth:', e.message)
+}
 app.mount('#app')

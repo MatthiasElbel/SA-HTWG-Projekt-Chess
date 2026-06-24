@@ -13,6 +13,12 @@
         <!-- Sticky toolbar -->
         <div class="panel-toolbar">
           <ControlBar />
+          <RouterLink to="/analytics" class="services-link" title="Spark Analytics">
+            ⚡
+          </RouterLink>
+          <RouterLink to="/tournament" class="services-link" title="Turnierserver">
+            🏆
+          </RouterLink>
           <RouterLink to="/services" class="services-link" title="Microservice APIs">
             <i class="pi pi-server"></i>
           </RouterLink>
@@ -81,8 +87,22 @@
           </div>
         </div>
 
+        <!-- ── Tab: Historie ──────────────────────────────────────────── -->
+        <div v-else-if="activeTab === 'history'" class="tab-content">
+          <GameHistory />
+        </div>
+
       </aside>
     </main>
+
+    <!-- ── User badge (fixed top-left) ──────────────────────────────────── -->
+    <div class="user-badge" :title="`Eingeloggt als ${username}`">
+      <i class="pi pi-user"></i>
+      <span class="user-name">{{ username }}</span>
+      <button class="logout-btn" title="Abmelden" @click="logout">
+        <i class="pi pi-sign-out"></i>
+      </button>
+    </div>
 
     <BotAvatar />
     <BotSelector :visible="botStore.showSelector" @close="botStore.showSelector = false" />
@@ -91,8 +111,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, watch } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { RouterLink } from 'vue-router'
+import keycloak from '../services/keycloak.js'
 import Toast from 'primevue/toast'
 
 import ChessBoard        from '../components/board/ChessBoard.vue'
@@ -107,6 +128,7 @@ import PuzzlePanel       from '../components/panel/PuzzlePanel.vue'
 import OpeningExplorer   from '../components/panel/OpeningExplorer.vue'
 import BotAvatar         from '../components/bot/BotAvatar.vue'
 import BotSelector       from '../components/bot/BotSelector.vue'
+import GameHistory       from '../components/panel/GameHistory.vue'
 
 import { useGameStore } from '../store/gameStore.js'
 import { useBotStore }  from '../store/botStore.js'
@@ -114,15 +136,21 @@ import { useBotStore }  from '../store/botStore.js'
 const store    = useGameStore()
 const botStore = useBotStore()
 
+// ── Keycloak user ──────────────────────────────────────────────────────────
+
+const username = computed(() => keycloak.tokenParsed?.preferred_username ?? '?')
+const logout   = () => keycloak.logout({ redirectUri: globalThis.location.origin })
+
 // ── Side-panel tabs ────────────────────────────────────────────────────────
 
 const activeTab = ref('game')
 
 const TABS = [
-  { id: 'game',     icon: '♟', label: 'Partie'       },
-  { id: 'openings', icon: '♜', label: 'Eröffnungen'  },
-  { id: 'puzzles',  icon: '★', label: 'Rätsel'       },
-  { id: 'tools',    icon: '⚙', label: 'Tools'        },
+  { id: 'game',     icon: '♟', label: 'Partie'      },
+  { id: 'openings', icon: '♜', label: 'Eröffnungen' },
+  { id: 'puzzles',  icon: '★', label: 'Rätsel'      },
+  { id: 'tools',    icon: '⚙', label: 'Tools'       },
+  { id: 'history',  icon: '◷', label: 'Historie'    },
 ]
 
 // ── Keyboard shortcuts ─────────────────────────────────────────────────────
@@ -136,6 +164,7 @@ function onKeyDown(e) {
     e.preventDefault(); store.redoMove(); return
   }
   if (e.altKey && e.key === 'r') { e.preventDefault(); store.resetGame() }
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); store.saveGame() }
 }
 
 // ── Bot turn trigger ───────────────────────────────────────────────────────
@@ -157,12 +186,12 @@ watch(() => store.status, (status) => {
 function onBotToggle() { botStore.showSelector = true }
 
 onMounted(async () => {
-  window.addEventListener('keydown', onKeyDown)
+  globalThis.addEventListener('keydown', onKeyDown)
   await store.fetchState()
   botStore.checkService()
   botStore.loadBots()
 })
-onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
+onUnmounted(() => globalThis.removeEventListener('keydown', onKeyDown))
 </script>
 
 <style scoped>
@@ -234,13 +263,43 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
   border: 1px solid #2e2a26;
   border-radius: 6px;
   background: #1a1814;
-  color: #7a7060;
+  color: #9a9080;
   text-decoration: none;
   font-size: .85rem;
   flex-shrink: 0;
   transition: all .14s;
 }
 .services-link:hover { background: #252018; color: #d0b870; border-color: #4a4030; }
+
+.user-badge {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  height: 32px;
+  border: 1px solid #3a3530;
+  border-radius: 8px;
+  background: rgba(20, 17, 12, 0.85);
+  backdrop-filter: blur(6px);
+  color: #c0b090;
+  font-size: .80rem;
+}
+.user-name { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logout-btn {
+  background: none;
+  border: none;
+  color: #c0b090;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  font-size: .8rem;
+}
+.logout-btn:hover { color: #d0b870; }
 
 /* ── Tab navigation ───────────────────────────────────────────────────── */
 .panel-nav {
@@ -261,14 +320,14 @@ onUnmounted(() => window.removeEventListener('keydown', onKeyDown))
   border: none;
   border-bottom: 2px solid transparent;
   cursor: pointer;
-  color: #5a5248;
+  color: #7a7268;
   transition: color .14s, border-color .14s, background .14s;
 }
 .nav-tab:hover { color: #a09080; background: rgba(255,255,255,.02); }
 .nav-tab.active {
   color: #d0b870;
   border-bottom-color: #c0a050;
-  background: rgba(200,160,50,.04);
+  background: rgba(200,160,50,.06);
 }
 
 .tab-icon  { font-size: .95rem; line-height: 1; }

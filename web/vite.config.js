@@ -3,6 +3,9 @@ import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
   plugins: [vue()],
+  build: {
+    target: 'es2022'
+  },
   server: {
     port: 5173,
     proxy: {
@@ -28,6 +31,18 @@ export default defineConfig({
         target: 'http://localhost:8092',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/openings-api/, '')
+      },
+      // Forward /dashboard-api calls to the dashboard microservice
+      '/dashboard-api': {
+        target: 'http://localhost:8093',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/dashboard-api/, '')
+      },
+      // Forward /spark-api calls to the Spark analytics microservice
+      '/spark-api': {
+        target: 'http://localhost:8094',
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/spark-api/, '')
       }
     }
   }

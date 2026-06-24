@@ -4,6 +4,8 @@
  * Components and the store never call fetch() directly.
  */
 
+import keycloak from './keycloak.js'
+
 const BASE = import.meta.env.VITE_API_URL ?? ''   // empty → proxied by Vite dev server
 
 class ApiError extends Error {
@@ -15,7 +17,10 @@ class ApiError extends Error {
 
 async function request(path, options = {}) {
   const res = await fetch(BASE + path, {
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(keycloak.token ? { Authorization: `Bearer ${keycloak.token}` } : {})
+    },
     ...options
   })
   if (res.ok) return res.json()
@@ -61,5 +66,34 @@ export const apiService = {
   /** GET /api/game/pgn  → { pgn } */
   getPgn() {
     return request('/api/game/pgn')
+  },
+
+  /** POST /api/games  → saves current game as a new record */
+  saveGame(fen, moves, status, pgn = '') {
+    return request('/api/games', {
+      method: 'POST',
+      body: JSON.stringify({ fen, moves, status, pgn })
+    })
+  },
+
+  /** PUT /api/games/:id  → update existing record */
+  updateGame(id, fen, moves, status, pgn = '') {
+    return request(`/api/games/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify({ fen, moves, status, pgn })
+    })
+  },
+
+  /** GET /api/games  → list all saved records */
+  listGames() {
+    return request('/api/games')
+  },
+
+  /** DELETE /api/games/:id */
+  deleteGame(id) {
+    return fetch((import.meta.env.VITE_API_URL ?? '') + `/api/games/${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' }
+    }).then(res => res.ok)
   }
 }

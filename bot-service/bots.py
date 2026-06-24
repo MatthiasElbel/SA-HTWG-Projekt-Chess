@@ -438,8 +438,33 @@ BOGER = Bot(
     }
 )
 
+# Tournament bot — self-coded Minimax engine (no external engine required)
+MINIMAX_BOT = Bot(
+    id="minimax",
+    name="MinimaxBot",
+    avatar="🤖",
+    description="Selbst codierter Minimax-Bot mit Alpha-Beta-Pruning. Kein externer Engine nötig.",
+    difficulty="advanced",
+    personality_prompt=(
+        "Du bist ein selbst-codierter Schach-Bot. Du antwortest kurz und sachlich. "
+        "Maximal ein Satz auf Deutsch."
+    ),
+    fallback_taunts={
+        "game_start": ["Initialisiere Alpha-Beta-Suche…", "Bereit. Tiefe 5."],
+        "my_move":    ["Optimaler Zug gemäß Minimax.", "Alpha-Beta-Cutoff ausgenutzt."],
+        "opponent_blunder": ["Suboptimaler Zug erkannt.", "Bewertungsfunktion bestätigt Vorteil."],
+        "check_given": ["Schach.", "König unter Druck."],
+        "in_check":    ["Schach erkannt. Defensive Antwort berechnet.", "Gegenmaßnahme erforderlich."],
+        "winning":     ["Materialvorteil gesichert.", "Stellung objektiv gewonnen."],
+        "losing":      ["Ungünstige Stellung. Suche fortgesetzt.", "Minimax findet beste Fortsetzung."],
+        "checkmate_win":  ["Schachmatt. Partie beendet.", "Optimale Sequenz abgeschlossen."],
+        "checkmate_loss": ["Niederlage. Analyse folgt.", "Matt. Tiefe erhöhen beim nächsten Mal."],
+        "stalemate":   ["Patt. Kein Gewinner.", "Remis durch Patt."],
+    }
+)
+
 # ── Registry ───────────────────────────────────────────────────────────────
 
 BOT_REGISTRY: dict[str, Bot] = {
-    b.id: b for b in [MAGNUS, CHAOS_CARL, MASTER_ZHENG, KAREN, ROOKIE_RYAN, BOGER]
+    b.id: b for b in [MAGNUS, CHAOS_CARL, MASTER_ZHENG, KAREN, ROOKIE_RYAN, BOGER, MINIMAX_BOT]
 }

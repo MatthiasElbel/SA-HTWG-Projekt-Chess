@@ -1,0 +1,213 @@
+ASSERTION	AAEDAAEFAAAAAAAAwFdAAwAAAAAAAMByQA==
+ASSERTION	AAECAAMDAAAAAAAAAPA/
+RUN	chess.perf.ChessSimulation	chesssimulation	1778028619273	 	3.10.5
+USER	Poll Game State	START	1778028619758
+USER	CRUD Game Records	START	1778028619758
+REQUEST		POST /api/games	1778028619756	1778028619771	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+REQUEST		GET /api/game/state	1778028619756	1778028619767	OK	 
+USER	Poll Game State	END	1778028619834
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028619889
+REQUEST		GET /api/games (list)	1778028619945	1778028619948	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028620001
+USER	CRUD Game Records	END	1778028620002
+USER	CRUD Game Records	START	1778028620719
+USER	Poll Game State	START	1778028620724
+REQUEST		POST /api/games	1778028620718	1778028620725	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+REQUEST		GET /api/game/state	1778028620723	1778028620729	OK	 
+USER	Poll Game State	END	1778028620730
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028620777
+REQUEST		GET /api/games (list)	1778028620828	1778028620831	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028620882
+USER	CRUD Game Records	END	1778028620883
+USER	Poll Game State	START	1778028621726
+REQUEST		GET /api/game/state	1778028621725	1778028621731	OK	 
+USER	Poll Game State	END	1778028621733
+USER	CRUD Game Records	START	1778028622718
+USER	Poll Game State	START	1778028622718
+REQUEST		POST /api/games	1778028622717	1778028622723	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+REQUEST		GET /api/game/state	1778028622716	1778028622724	OK	 
+USER	Poll Game State	END	1778028622726
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028622775
+REQUEST		GET /api/games (list)	1778028622826	1778028622829	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028622880
+USER	CRUD Game Records	END	1778028622881
+USER	CRUD Game Records	START	1778028623717
+USER	Poll Game State	START	1778028623717
+REQUEST		POST /api/games	1778028623716	1778028623721	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+REQUEST		GET /api/game/state	1778028623716	1778028623722	OK	 
+USER	Poll Game State	END	1778028623723
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028623773
+REQUEST		GET /api/games (list)	1778028623824	1778028623827	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028623878
+USER	CRUD Game Records	END	1778028623879
+USER	Poll Game State	START	1778028624716
+REQUEST		GET /api/game/state	1778028624715	1778028624722	OK	 
+USER	Poll Game State	END	1778028624723
+USER	CRUD Game Records	START	1778028625716
+USER	Poll Game State	START	1778028625717
+REQUEST		POST /api/games	1778028625715	1778028625721	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+REQUEST		GET /api/game/state	1778028625716	1778028625722	OK	 
+USER	Poll Game State	END	1778028625724
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028625772
+REQUEST		GET /api/games (list)	1778028625824	1778028625827	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028625878
+USER	CRUD Game Records	END	1778028625879
+USER	CRUD Game Records	START	1778028626716
+USER	Poll Game State	START	1778028626716
+REQUEST		POST /api/games	1778028626716	1778028626721	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+REQUEST		GET /api/game/state	1778028626716	1778028626722	OK	 
+USER	Poll Game State	END	1778028626723
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028626772
+REQUEST		GET /api/games (list)	1778028626823	1778028626826	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028626877
+USER	CRUD Game Records	END	1778028626877
+USER	Poll Game State	START	1778028627717
+REQUEST		GET /api/game/state	1778028627716	1778028627721	OK	 
+USER	Poll Game State	END	1778028627723
+USER	CRUD Game Records	START	1778028628717
+USER	Poll Game State	START	1778028628717
+REQUEST		GET /api/game/state	1778028628715	1778028628722	OK	 
+USER	Poll Game State	END	1778028628723
+REQUEST		POST /api/games	1778028628715	1778028628723	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028628774
+REQUEST		GET /api/games (list)	1778028628826	1778028628829	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028628880
+USER	CRUD Game Records	END	1778028628881
+USER	CRUD Game Records	START	1778028629717
+USER	Poll Game State	START	1778028629717
+REQUEST		GET /api/game/state	1778028629716	1778028629720	OK	 
+USER	Poll Game State	END	1778028629721
+REQUEST		POST /api/games	1778028629716	1778028629722	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028629773
+REQUEST		GET /api/games (list)	1778028629825	1778028629828	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028629878
+USER	CRUD Game Records	END	1778028629880
+USER	Poll Game State	START	1778028630718
+REQUEST		GET /api/game/state	1778028630716	1778028630722	OK	 
+USER	Poll Game State	END	1778028630724
+USER	Poll Game State	START	1778028631717
+USER	CRUD Game Records	START	1778028631717
+REQUEST		GET /api/game/state	1778028631716	1778028631725	OK	 
+REQUEST		POST /api/games	1778028631716	1778028631725	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+USER	Poll Game State	END	1778028631726
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028631776
+REQUEST		GET /api/games (list)	1778028631827	1778028631829	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028631880
+USER	CRUD Game Records	END	1778028631881
+USER	CRUD Game Records	START	1778028632717
+USER	Poll Game State	START	1778028632717
+REQUEST		GET /api/game/state	1778028632716	1778028632722	OK	 
+REQUEST		POST /api/games	1778028632716	1778028632722	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+USER	Poll Game State	END	1778028632723
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028632773
+REQUEST		GET /api/games (list)	1778028632825	1778028632828	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028632879
+USER	CRUD Game Records	END	1778028632880
+USER	Poll Game State	START	1778028633717
+REQUEST		GET /api/game/state	1778028633716	1778028633721	OK	 
+USER	Poll Game State	END	1778028633722
+USER	Poll Game State	START	1778028634716
+USER	CRUD Game Records	START	1778028634717
+REQUEST		GET /api/game/state	1778028634716	1778028634720	OK	 
+USER	Poll Game State	END	1778028634721
+REQUEST		POST /api/games	1778028634716	1778028634722	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028634773
+REQUEST		GET /api/games (list)	1778028634825	1778028634828	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028634879
+USER	CRUD Game Records	END	1778028634880
+USER	Poll Game State	START	1778028635717
+USER	CRUD Game Records	START	1778028635717
+REQUEST		POST /api/games	1778028635716	1778028635722	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+REQUEST		GET /api/game/state	1778028635716	1778028635722	OK	 
+USER	Poll Game State	END	1778028635724
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028635773
+REQUEST		GET /api/games (list)	1778028635824	1778028635827	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028635878
+USER	CRUD Game Records	END	1778028635879
+USER	Poll Game State	START	1778028636717
+REQUEST		GET /api/game/state	1778028636716	1778028636721	OK	 
+USER	Poll Game State	END	1778028636723
+USER	Poll Game State	START	1778028637717
+USER	CRUD Game Records	START	1778028637717
+REQUEST		GET /api/game/state	1778028637716	1778028637722	OK	 
+USER	Poll Game State	END	1778028637723
+REQUEST		POST /api/games	1778028637716	1778028637723	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028637775
+REQUEST		GET /api/games (list)	1778028637826	1778028637830	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028637880
+USER	CRUD Game Records	END	1778028637881
+USER	Poll Game State	START	1778028638717
+USER	CRUD Game Records	START	1778028638717
+REQUEST		GET /api/game/state	1778028638716	1778028638721	OK	 
+USER	Poll Game State	END	1778028638723
+REQUEST		POST /api/games	1778028638716	1778028638723	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028638775
+REQUEST		GET /api/games (list)	1778028638826	1778028638829	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028638880
+USER	CRUD Game Records	END	1778028638881
+USER	Poll Game State	START	1778028639717
+REQUEST		GET /api/game/state	1778028639716	1778028639721	OK	 
+USER	Poll Game State	END	1778028639722
+USER	CRUD Game Records	START	1778028640716
+USER	Poll Game State	START	1778028640716
+REQUEST		GET /api/game/state	1778028640716	1778028640720	OK	 
+USER	Poll Game State	END	1778028640722
+REQUEST		POST /api/games	1778028640716	1778028640722	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028640773
+REQUEST		GET /api/games (list)	1778028640825	1778028640828	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028640879
+USER	CRUD Game Records	END	1778028640880
+USER	Poll Game State	START	1778028641717
+USER	CRUD Game Records	START	1778028641717
+REQUEST		GET /api/game/state	1778028641716	1778028641722	OK	 
+REQUEST		POST /api/games	1778028641716	1778028641722	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+USER	Poll Game State	END	1778028641724
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028641774
+REQUEST		GET /api/games (list)	1778028641825	1778028641828	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028641879
+USER	CRUD Game Records	END	1778028641880
+USER	Poll Game State	START	1778028642717
+REQUEST		GET /api/game/state	1778028642716	1778028642721	OK	 
+USER	Poll Game State	END	1778028642722
+USER	Poll Game State	START	1778028643716
+USER	CRUD Game Records	START	1778028643716
+REQUEST		GET /api/game/state	1778028643716	1778028643722	OK	 
+USER	Poll Game State	END	1778028643723
+REQUEST		POST /api/games	1778028643716	1778028643724	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028643775
+REQUEST		GET /api/games (list)	1778028643826	1778028643830	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028643880
+USER	CRUD Game Records	END	1778028643881
+USER	Poll Game State	START	1778028644716
+USER	CRUD Game Records	START	1778028644717
+REQUEST		POST /api/games	1778028644716	1778028644722	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+REQUEST		GET /api/game/state	1778028644716	1778028644722	OK	 
+USER	Poll Game State	END	1778028644723
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028644773
+REQUEST		GET /api/games (list)	1778028644824	1778028644827	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028644878
+USER	CRUD Game Records	END	1778028644879
+USER	Poll Game State	START	1778028645716
+REQUEST		GET /api/game/state	1778028645716	1778028645721	OK	 
+USER	Poll Game State	END	1778028645722
+USER	Poll Game State	START	1778028646716
+USER	CRUD Game Records	START	1778028646716
+REQUEST		GET /api/game/state	1778028646715	1778028646720	OK	 
+USER	Poll Game State	END	1778028646721
+REQUEST		POST /api/games	1778028646716	1778028646722	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028646773
+REQUEST		GET /api/games (list)	1778028646825	1778028646828	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028646878
+USER	CRUD Game Records	END	1778028646879
+USER	Poll Game State	START	1778028647715
+USER	CRUD Game Records	START	1778028647716
+REQUEST		GET /api/game/state	1778028647715	1778028647718	OK	 
+USER	Poll Game State	END	1778028647719
+REQUEST		POST /api/games	1778028647715	1778028647720	KO	jsonPath($$.id).find.exists extraction crashed: '[?(' expected but '$' found
+ERROR	GET /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028647771
+REQUEST		GET /api/games (list)	1778028647823	1778028647825	OK	 
+ERROR	DELETE /api/games/:id: Failed to build request: No attribute named 'recordId' is defined 	1778028647876
+USER	CRUD Game Records	END	1778028647877
+USER	Poll Game State	START	1778028648717
+REQUEST		GET /api/game/state	1778028648716	1778028648722	OK	 
+USER	Poll Game State	END	1778028648723

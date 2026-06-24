@@ -1,0 +1,55 @@
+{
+  "realm": "chess",
+  "enabled": true,
+  "displayName": "Chess Game",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "sslRequired": "none",
+  "clients": [
+    {
+      "clientId": "chess-frontend",
+      "name": "Chess Frontend",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:3000/*",
+        "http://141.37.123.127:30080/*",
+        "http://141.37.123.127/*"
+      ],
+      "webOrigins": ["*"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost/*##http://localhost:3000/*##http://141.37.123.127/*"
+      }
+    }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "player",  "description": "Regular chess player" },
+      { "name": "admin",   "description": "Game administrator"   }
+    ]
+  },
+  "users": [
+    {
+      "username": "player1",
+      "email": "player1@chess.local",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "player123", "temporary": false }
+      ],
+      "realmRoles": ["player"]
+    },
+    {
+      "username": "admin",
+      "email": "admin@chess.local",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        { "type": "password", "value": "admin123", "temporary": false }
+      ],
+      "realmRoles": ["player", "admin"]
+    }
+  ]
+}
